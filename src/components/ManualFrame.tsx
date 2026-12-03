@@ -2,17 +2,22 @@
 
 import { useCallback, useRef } from "react";
 
-const MANUAL_URL = "/manuais/recebimento-convenio.html";
+type ManualFrameProps = {
+  /** Caminho do HTML do manual (ex.: "/manuais/contra-vale.html"). */
+  src: string;
+  /** Título acessível do iframe. */
+  title: string;
+};
 
 /**
- * Exibe o manual (HTML) em um iframe e impede que os cliques nos links de
+ * Exibe um manual (HTML) em um iframe e impede que os cliques nos links de
  * âncora internos (#secao) rolem a página pai.
  *
  * O navegador, ao navegar/focar uma âncora dentro do iframe, tende a rolar o
  * documento externo para "revelar" o iframe. Aqui interceptamos esses cliques
  * (mesma origem) e rolamos apenas o conteúdo interno do iframe.
  */
-export function ManualFrame() {
+export function ManualFrame({ src, title }: ManualFrameProps) {
   const iframeRef = useRef<HTMLIFrameElement>(null);
   const cleanupRef = useRef<(() => void) | null>(null);
 
@@ -64,9 +69,9 @@ export function ManualFrame() {
   return (
     <iframe
       ref={iframeRef}
-      src={MANUAL_URL}
+      src={src}
       onLoad={handleLoad}
-      title="Recebimento de Convênio no Caixa - AS_ERP / PDV"
+      title={title}
       className="h-[calc(100vh-10rem)] min-h-[600px] w-full lg:h-[calc(100vh-16rem)]"
     />
   );
