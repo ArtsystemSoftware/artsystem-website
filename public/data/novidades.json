@@ -1,6 +1,16 @@
 {
     "posts": [
         {
+            "id": 5,
+            "slug": "contra-vale",
+            "thumbnail": "thumb-p5.png",
+            "gallery": [],
+            "title": "Contra-Vale: Vale-Troca no PDV",
+            "text": "O Contra-Vale permite conceder ao cliente um crédito referente à devolução de mercadorias.",
+            "date": "Dezembro 2026",
+            "sistema": "PDV"
+        },
+        {
             "id": 4,
             "slug": "recebimento-convenio",
             "thumbnail": "thumb-p4.png",
