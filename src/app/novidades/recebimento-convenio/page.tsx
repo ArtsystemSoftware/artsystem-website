@@ -13,7 +13,7 @@ export default function RecebimentoConvenioPage() {
       <div className="container mx-auto">
         <div className="overflow-hidden rounded-2xl border border-zinc-200 bg-white shadow-lg dark:border-zinc-700">
           <ManualFrame
-            src="/manuais/recebimento-convenio.html"
+            src="/docs/Manual_Recebimento_Convenio.html"
             title="Recebimento de Convênio no Caixa - AS_ERP / PDV"
           />
         </div>

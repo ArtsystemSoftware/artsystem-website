@@ -3,7 +3,7 @@
 import { useCallback, useRef } from "react";
 
 type ManualFrameProps = {
-  /** Caminho do HTML do manual (ex.: "/manuais/contra-vale.html"). */
+  /** Caminho do HTML do manual (ex.: "/docs/Manual_Contra_Vale.html"). */
   src: string;
   /** Título acessível do iframe. */
   title: string;

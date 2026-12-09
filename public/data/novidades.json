@@ -1,6 +1,16 @@
 {
     "posts": [
         {
+            "id": 6,
+            "slug": "menu-principal",
+            "thumbnail": "thumb-p6.png",
+            "gallery": [],
+            "title": "Melhorias no Menu Principal",
+            "text": "Nova tela de acesso, Menu de Atalhos, temas, cabeçalho com links rápidos e pesquisa de rotinas no AS_ERP.",
+            "date": "Dezembro 2026",
+            "sistema": "ERP"
+        },
+        {
             "id": 5,
             "slug": "contra-vale",
             "thumbnail": "thumb-p5.png",

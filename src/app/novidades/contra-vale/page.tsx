@@ -13,7 +13,7 @@ export default function ContraValePage() {
       <div className="container mx-auto">
         <div className="overflow-hidden rounded-2xl border border-zinc-200 bg-white shadow-lg dark:border-zinc-700">
           <ManualFrame
-            src="/manuais/contra-vale.html"
+            src="/docs/Manual_Contra_Vale.html"
             title="Contra-Vale (Vale-Troca no PDV) - AS_ERP / AS_SAT"
           />
         </div>
