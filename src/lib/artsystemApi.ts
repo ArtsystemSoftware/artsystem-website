@@ -30,7 +30,9 @@ async function postOAuth(body: Record<string, unknown>): Promise<OAuthResponse> 
     });
     return { status: response.status, data: await response.json().catch(() => null) };
   } catch (error) {
-    return { status: 0, error: String(error) };
+    const cause = (error as { cause?: { code?: string; message?: string } })?.cause;
+    const detail = cause ? ` (${[cause.code, cause.message].filter(Boolean).join(": ")})` : "";
+    return { status: 0, error: `${String(error)}${detail} url=${API_BASE_URL ?? "undefined"}` };
   } finally {
     clearTimeout(timeout);
   }
