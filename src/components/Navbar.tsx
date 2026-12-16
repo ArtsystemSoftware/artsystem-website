@@ -75,12 +75,11 @@ export const Navbar = () => {
     { name: "Contato", href: "/contato" },
     { name: "Novidades", href: "/novidades" },
     { name: "Blog", href: "/blog" },
-    ...(user ? [{ name: "Documentos", href: "/documentos" }] : []),
   ];
 
   const handleLogout = async () => {
     await logout();
-    if (pathname?.startsWith("/documentos")) {
+    if (pathname?.startsWith("/area-do-cliente")) {
       router.replace("/");
     }
     router.refresh();
@@ -128,10 +127,10 @@ export const Navbar = () => {
         <div className="gap-3 nav__item mr-2 lg:flex ml-auto lg:ml-0 lg:order-2">
           <ThemeChanger onChange={handleThemeChange} />
           <div className="hidden mr-3 lg:flex lg:items-center nav__item">
-            <a href="https://dashboard.assoftware.com.br/" className="px-6 py-2 text-white bg-custom1 rounded-md md:ml-5">
-              Area do Cliente
-            </a>
-            {user ? (
+            <Link href="/area-do-cliente" className="px-6 py-2 text-white bg-custom1 rounded-md md:ml-5">
+              Área do Cliente
+            </Link>
+            {user && (
               <button
                 type="button"
                 onClick={handleLogout}
@@ -140,10 +139,6 @@ export const Navbar = () => {
               >
                 Sair
               </button>
-            ) : (
-              <Link href="/login" className="px-4 py-2 ml-3 border rounded-md text-custom1 border-custom1 hover:bg-custom1 hover:text-white">
-                Entrar
-              </Link>
             )}
           </div>
         </div>
@@ -204,10 +199,10 @@ export const Navbar = () => {
                       {item.name}
                     </Link>
                   ))}
-                  <a href="https://dashboard.assoftware.com.br/" className="w-full px-6 py-2 mt-3 text-center text-white bg-custom1 rounded-md lg:ml-5">
-                    Area do Cliente
-                  </a>
-                  {user ? (
+                  <Link href="/area-do-cliente" className="w-full px-6 py-2 mt-3 text-center text-white bg-custom1 rounded-md lg:ml-5">
+                    Área do Cliente
+                  </Link>
+                  {user && (
                     <button
                       type="button"
                       onClick={handleLogout}
@@ -215,10 +210,6 @@ export const Navbar = () => {
                     >
                       Sair ({user})
                     </button>
-                  ) : (
-                    <Link href="/login" className="w-full px-6 py-2 mt-3 text-center border rounded-md text-custom1 border-custom1">
-                      Entrar
-                    </Link>
                   )}
                 </>
               </Disclosure.Panel>

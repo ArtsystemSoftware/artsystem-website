@@ -23,13 +23,13 @@ function formatCpfCnpj(value: string): string {
 }
 
 function safeNext(next: string | null): string {
-  if (!next || typeof window === "undefined") return "/documentos";
+  if (!next || typeof window === "undefined") return "/area-do-cliente";
   try {
     const url = new URL(next, window.location.origin);
-    if (url.origin !== window.location.origin) return "/documentos";
+    if (url.origin !== window.location.origin) return "/area-do-cliente";
     return url.pathname + url.search + url.hash;
   } catch {
-    return "/documentos";
+    return "/area-do-cliente";
   }
 }
 
@@ -134,7 +134,7 @@ export default function LoginPage() {
   return (
     <div className="flex items-center justify-center min-h-screen px-6 pt-40 pb-24 bg-cover bg-[url('/img/backgroundLight.webp')] dark:bg-[url('/img/backgroundDark.webp')]">
       <div className="w-full max-w-md p-8 bg-white border shadow-2xl rounded-2xl border-zinc-100 dark:border-zinc-700 dark:bg-[#171717]">
-        <p className="text-sm font-bold tracking-wider uppercase text-custom1">Acesso restrito</p>
+        <p className="text-sm font-bold tracking-wider uppercase text-custom1">Área do Cliente</p>
         <h1 className="mt-2 mb-6 text-3xl font-bold text-gray-900 dark:text-white">Entrar</h1>
         <Suspense fallback={null}>
           <LoginForm />
