@@ -22,7 +22,7 @@ const CONTENT_TYPES: Record<string, string> = {
   ".xlsx": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
 };
 
-export async function GET(_request: Request, { params }: { params: Promise<{ nome: string }> }) {
+export async function GET(request: Request, { params }: { params: Promise<{ nome: string }> }) {
   const cookieStore = await cookies();
   const session = await verifySessionToken(cookieStore.get(SESSION_COOKIE)?.value);
   if (!session) {
@@ -46,10 +46,11 @@ export async function GET(_request: Request, { params }: { params: Promise<{ nom
     await stat(filePath);
     const stream = Readable.toWeb(createReadStream(filePath)) as ReadableStream<Uint8Array>;
     const ext = path.extname(documento.arquivo).toLowerCase();
+    const disposition = new URL(request.url).searchParams.has("download") ? "attachment" : "inline";
     return new NextResponse(stream, {
       headers: {
         "Content-Type": CONTENT_TYPES[ext] ?? "application/octet-stream",
-        "Content-Disposition": `inline; filename="${encodeURIComponent(documento.arquivo)}"`,
+        "Content-Disposition": `${disposition}; filename="${encodeURIComponent(documento.arquivo)}"; filename*=UTF-8''${encodeURIComponent(documento.arquivo)}`,
         "Cache-Control": "private, no-store",
       },
     });
