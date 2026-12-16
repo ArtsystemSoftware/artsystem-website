@@ -127,7 +127,7 @@ export const Navbar = () => {
         <div className="gap-3 nav__item mr-2 lg:flex ml-auto lg:ml-0 lg:order-2">
           <ThemeChanger onChange={handleThemeChange} />
           <div className="hidden mr-3 lg:flex lg:items-center nav__item">
-            <Link href="/area-do-cliente" className="px-6 py-2 text-white bg-custom1 rounded-md md:ml-5">
+            <Link href="/area-do-cliente" prefetch={false} className="px-6 py-2 text-white bg-custom1 rounded-md md:ml-5">
               Área do Cliente
             </Link>
             {user && (
@@ -199,7 +199,7 @@ export const Navbar = () => {
                       {item.name}
                     </Link>
                   ))}
-                  <Link href="/area-do-cliente" className="w-full px-6 py-2 mt-3 text-center text-white bg-custom1 rounded-md lg:ml-5">
+                  <Link href="/area-do-cliente" prefetch={false} className="w-full px-6 py-2 mt-3 text-center text-white bg-custom1 rounded-md lg:ml-5">
                     Área do Cliente
                   </Link>
                   {user && (

@@ -49,8 +49,8 @@ function LoginForm() {
   const [isSubmitting, setIsSubmitting] = useState(false);
 
   useEffect(() => {
-    if (!loading && user) router.replace(next);
-  }, [loading, user, next, router]);
+    if (!loading && user && !isSubmitting) router.replace(next);
+  }, [loading, user, isSubmitting, next, router]);
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -58,8 +58,9 @@ function LoginForm() {
     setIsSubmitting(true);
     try {
       await login(cpfCnpj, username, password);
-      router.replace(next);
-      router.refresh();
+      // Navegação completa: o router cache do cliente pode ter guardado o redirect
+      // para /login de quando o usuário ainda não estava autenticado.
+      window.location.replace(next);
     } catch (err) {
       setError(err instanceof Error ? err.message : "Não foi possível realizar o login.");
       setIsSubmitting(false);
