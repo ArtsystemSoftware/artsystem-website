@@ -7,7 +7,7 @@ const documentosDir = process.env.DOCUMENTOS_DIR;
 
 const nextConfig: NextConfig = {
   outputFileTracingIncludes: documentosDir
-    ? { "/documentos/**/*": [`./${documentosDir}/**/*`] }
+    ? { "/area-do-cliente/documentos/**/*": [`./${documentosDir}/**/*`] }
     : undefined,
 };
 
