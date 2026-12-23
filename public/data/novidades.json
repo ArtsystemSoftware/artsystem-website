@@ -1,6 +1,26 @@
 {
     "posts": [
         {
+            "id": 8,
+            "slug": "apuracao-vendas-periodo",
+            "thumbnail": "thumb-p8.png",
+            "gallery": [],
+            "title": "Apuração de Vendas Por Período",
+            "text": "Nova tela no AS_ERP com tabela, gráficos interativos e totais de vendas, custos e lucratividade.",
+            "date": "Dezembro 2026",
+            "sistema": "ERP"
+        },
+        {
+            "id": 7,
+            "slug": "desconto-etiqueta",
+            "thumbnail": "thumb-p7.png",
+            "gallery": [],
+            "title": "Desconto pelo Valor da Etiqueta no Caixa",
+            "text": "Informe o preço da etiqueta da gôndola e o PDV calcula o desconto do item.",
+            "date": "Dezembro 2026",
+            "sistema": "PDV"
+        },
+        {
             "id": 6,
             "slug": "menu-principal",
             "thumbnail": "thumb-p6.png",
