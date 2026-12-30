@@ -1,6 +1,16 @@
 {
     "posts": [
         {
+            "id": 9,
+            "slug": "cartaz-oferta",
+            "thumbnail": "thumb-p9.png",
+            "gallery": [],
+            "title": "Cartaz de Oferta de cara nova",
+            "text": "Nova tela no AS_ERP com prévia da folha e personalização de cores, textos e fontes.",
+            "date": "Dezembro 2026",
+            "sistema": "ERP"
+        },
+        {
             "id": 8,
             "slug": "apuracao-vendas-periodo",
             "thumbnail": "thumb-p8.png",
