@@ -1,6 +1,26 @@
 {
     "posts": [
         {
+            "id": 11,
+            "slug": "listagem-precos-fornecedor",
+            "thumbnail": "thumb-p11.png",
+            "gallery": [],
+            "title": "Listagem de Preços por Fornecedor",
+            "text": "Nova tela no AS_ERP com sugestão em caixas e geração do pedido de compra.",
+            "date": "Janeiro 2027",
+            "sistema": "ERP"
+        },
+        {
+            "id": 10,
+            "slug": "analise-vendas-fornecedor",
+            "thumbnail": "thumb-p10.png",
+            "gallery": [],
+            "title": "Análise de Vendas por Fornecedor",
+            "text": "Nova tela no AS_ERP que compara as vendas do fornecedor com os 2 anos anteriores.",
+            "date": "Janeiro 2027",
+            "sistema": "ERP"
+        },
+        {
             "id": 9,
             "slug": "cartaz-oferta",
             "thumbnail": "thumb-p9.png",
